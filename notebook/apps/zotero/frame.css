@@ -1,0 +1,90 @@
+/* Scoped to the isolated panel document. Native Zotero controls keep their theme. */
+:root{
+  color-scheme:light;
+  --page:#fffef8;--ink:#22324e;--blue:#254fa6;--muted:#647086;
+  --gap:4px;
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:#e7eaf0;color:var(--ink);font-synthesis:none
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;min-width:0}
+button,a,input,select{font:inherit;color:inherit}
+button,select,a{cursor:pointer}
+button{background:none;border:none;padding:0}
+button:disabled{cursor:default;opacity:.35}
+:focus-visible{outline:2px solid #426dc1;outline-offset:1px}
+#panel-controls,#pages,#modes,.termline{display:flex;align-items:center}
+#panel-controls{
+  flex:none;padding:4px 6px;gap:3px 5px;flex-wrap:wrap;justify-content:space-between;
+  font-size:12px;font-weight:550;background:#fffefa;border-bottom:1px solid #d5dae3
+}
+#pages{gap:1px}
+#pages button{font:20px/1 Georgia,serif;min-width:20px;min-height:26px;border-radius:6px}
+#pages button:enabled:hover,#page-select:hover{background:#e9eff9}
+#page-select{
+  height:26px;max-width:78px;padding:1px 2px;border:none;border-radius:6px;
+  color:#253b64;background:transparent;font-variant-numeric:tabular-nums
+}
+#sync,#ink{display:flex;align-items:center;gap:3px;min-height:26px;padding:0 7px;color:#63728b;border-radius:6px}
+#sync[aria-pressed=true],#ink[aria-pressed=true]{background:#e5edfc;color:#234e9e}
+#sync:hover,#ink:hover{box-shadow:inset 0 0 0 1px #afc5ed}
+#ink svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+#modes{gap:1px;border-radius:7px;padding:2px;background:#ebedf1}
+#modes button{min-height:30px;padding:2px 8px 3px;border-radius:5px;color:#54627a;line-height:1.15}
+#modes button::after{content:attr(data-method);display:block;font:500 9px/1.15 -apple-system,sans-serif;opacity:.8;white-space:nowrap}
+#modes button[aria-pressed=true]{background:white;color:#203b70;box-shadow:0 1px 3px #2c395c24}
+#notes{
+  min-height:0;flex:1 1 auto;position:relative;overflow:auto;overflow-anchor:none;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8d9ab580 transparent;
+  container:notes / inline-size
+}
+#folios{display:flex;flex-direction:column;gap:var(--gap)}
+#folios .folio{
+  --margin:clamp(18px,5cqw,26px);
+  min-height:0;padding:10px clamp(10px,3cqw,16px) 12px var(--margin);
+  background:linear-gradient(90deg,transparent calc(var(--margin) - 10px),#e0a5a373 calc(var(--margin) - 10px),#e0a5a373 calc(var(--margin) - 9px),transparent calc(var(--margin) - 9px)),radial-gradient(#879bbb40 .72px,transparent .9px) 0 0 / 17px 17px,var(--page)
+}
+.folio figure.nb-block{margin:12px 0}
+.folio .thought.hit::before{
+  content:"";position:absolute;top:0;bottom:0;left:-9px;width:3px;
+  background:var(--c);opacity:.75;border-radius:2px;pointer-events:none
+}
+#folios button.match::after{
+  content:"↖ 원문";display:inline-block;vertical-align:middle;white-space:nowrap;
+  margin:0 0 1px 5px;padding:1px 4px;
+  border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 7%,transparent);
+  font:550 10.5px/1.5 -apple-system,BlinkMacSystemFont,sans-serif
+}
+#folios button.match:hover::after{box-shadow:inset 0 0 0 1px currentColor}
+.folio .thought.hit::before{animation:pn-cue .78s ease-out}
+@keyframes pn-cue{0%,70%{opacity:.75}100%{opacity:0}}
+.folio .nb-token{cursor:pointer}
+#notice{
+  position:fixed;z-index:5;inset:auto 9px 12px;
+  background:#203452ef;color:#fff;border-radius:8px;box-shadow:0 2px 12px #20345220;
+  padding:9px 12px;font-size:12px;line-height:1.6;pointer-events:none;overflow-wrap:anywhere
+}
+#notice:empty{display:none}
+#load-error{padding:16px;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:415px){
+  #panel-controls{gap:3px;padding:4px}
+  #ink span{display:none}
+  #sync,#ink{padding-inline:5px}
+  #pages button{min-width:18px}
+  #modes button{padding-inline:6px}
+}
+@media(max-width:365px){
+  #pages button{min-width:16px}
+  #page-select{font-size:11px}
+  #modes button{padding-inline:4px}
+  #sync,#ink{padding-inline:4px}
+  #modes button::after{font-size:8.5px}
+}
+@container notes (max-width:310px){
+  .folio .formula{font-size:18px}
+  .folio .sequence{font-size:16px;gap:5px}
+  [data-widget] .dg-values .dg-key{white-space:normal}
+  [data-widget] svg.dg-swatch{width:15px}
+}

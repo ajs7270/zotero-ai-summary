@@ -16,3 +16,8 @@ assets/compressed-previews/
 # Local agent/editor settings.
 .claude/
 node_modules/
+
+# Local-only Zotero profiles and test data from the notebook guide.
+/preview/
+/checks/
+/checks-sources/

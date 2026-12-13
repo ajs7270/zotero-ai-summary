@@ -1,0 +1,11 @@
+{
+  "name":"paper-notebook",
+  "private":true,
+  "type":"module",
+  "workspaces":["packages/*","apps/*"],
+  "scripts":{
+    "build":"node tools/bundle.mjs && python3 -B tools/compose.py build examples/dagger --out dist/notebooks && python3 -B tools/compose.py build examples/classification --out dist/notebooks",
+    "test":"node --test packages/*/*.test.js tests/*.test.js && python3 -B -m unittest discover -s tools -v"
+  },
+  "devDependencies":{"esbuild":"0.28.2","linkedom":"0.18.15"}
+}

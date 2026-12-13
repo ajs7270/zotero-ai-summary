@@ -1,0 +1,91 @@
+[data-widget] {
+  --da:#284dab; --bc:#c55038; --sm:#10836e; --ink:#284dab;
+  --expert:#10836e; --paper:#fffef9; --soft:#536281; --edge:#91a1ba;
+  --rule:#aab6cf91; --asphalt:#e7ebf3; --side:#f0f1f6;
+  display:block; width:100%; min-width:0; box-sizing:border-box;
+  margin:10px 0; padding:0; line-height:1.35; font:inherit; font-size:13px;
+  line-height:1.35; color:var(--ink); font-variant-numeric:tabular-nums;
+  container-type:inline-size; break-inside:avoid; text-align:left;
+}
+[data-widget] * {box-sizing:border-box}
+[data-widget] .dg-image {display:block; width:100%; overflow:hidden; margin:4px 0}
+[data-widget] .dg-image text {font-size:15px; font-family:'Pen',sans-serif; fill:var(--ink)}
+[data-widget] .dg-image text.dg-aux {fill:var(--soft); font-size:14px}
+[data-widget] .dg-chart text.dg-aux {font:inherit; font-size:11px}
+[data-widget] .dg-chart {cursor:crosshair}
+[data-widget] .dg-heading {font:19px/1.25 'Pen',sans-serif; margin-bottom:5px}
+[data-widget] .viz-row,[data-widget] .viz-controls,[data-widget] .dg-between {
+  display:flex; justify-content:space-between; align-items:center; gap:6px;
+}
+[data-widget] .viz-controls {justify-content:center}
+[data-widget] .viz-row {justify-content:center; gap:3cqw; font-size:12px}
+[data-widget] .dg-key {display:inline-flex; gap:4px; align-items:center; white-space:nowrap}
+[data-widget] .dg-values {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; font-size:12px}
+[data-widget] .dg-values .dg-key {display:grid; grid-template-columns:auto auto; justify-content:center; gap:1px 4px}
+[data-widget] .dg-key strong {font-size:14px; grid-column:1 / -1; text-align:center; font-weight:650; color:inherit}
+[data-widget] .dg-values .dg-key:nth-child(2) {color:var(--bc)}
+[data-widget] .dg-values .dg-key:nth-child(3) {color:var(--sm)}
+[data-widget] svg.dg-swatch {display:block; width:21px; height:13px; flex-shrink:0}
+[data-widget] .dg-play,[data-widget] .dg-ctrl {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:12px; font-size:12px
+}
+[data-widget] .dg-ctrl>span {min-width:42px; font-weight:600}
+[data-widget] .dg-time {min-width:0}
+[data-widget] button.btn {
+  appearance:none; border:1px solid #284dab66; background:transparent; color:var(--da);
+  border-radius:5px; font:inherit; font-size:13px; font-weight:600;
+  padding:5px 11px; min-height:30px; cursor:pointer; line-height:1.25; white-space:nowrap
+}
+[data-widget] button.btn:hover {background:#284dab10}
+[data-widget] button.btn[aria-pressed=true],[data-widget] button.btn-primary {
+  color:#fff; background:var(--da); border-color:var(--da)
+}
+[data-widget] input[type=range] {
+  display:block; padding:0; margin:0; width:100%; min-width:0; height:18px;
+  cursor:pointer; accent-color:var(--da)
+}
+[data-widget] :focus-visible {outline:2px solid #284dab; outline-offset:3px}
+@container (min-width:425px) {
+  [data-widget] .dg-values .dg-key {display:flex;gap:4px}
+}
+@container (max-width:370px) {
+  [data-widget] .dg-image:not(.dg-chart) text {font-size:13px}
+}
+.distribution{max-width:445px;margin:10px auto 0}
+.distribution svg{display:block;width:100%;fill:#3a455c}
+.betas{font-size:clamp(11px,2.6cqw,15px);font-variant-numeric:tabular-nums;margin-top:12px}
+.betas div{display:grid;grid-template-columns:2.1fr repeat(4,1fr);padding:8px 0;text-align:center;border-bottom:1px solid #a9b5c966;color:#304d98}
+.betas div:first-child{color:#5b6880}
+.betas div>*:first-child{text-align:left}
+.betas div:last-child{color:#087561}
+.betas b{font-weight:550}
+.letter{margin:12px auto;font:400 clamp(19px,4.6cqw,27px)/1.65 Pen,cursive;color:#244daa;display:grid;justify-content:center;gap:5px}
+.letter span{font:italic 20px Georgia,serif;display:inline-block;border:1px solid #5c7bba;margin:0 3px;width:1.6em;height:1.55em;text-align:center;line-height:1.45em;transform:rotate(-3deg)}
+.letter span.wrong{color:#bf402f;background:#ffe2cb;transform:rotate(5deg);border-color:#c55038}
+[data-widget] .dg-heading{font-size:23px}
+[data-widget] .dg-image:not(.dg-chart) text{font-size:17px}
+[data-widget] .dg-image text.dg-aux{font-size:16px}
+[data-widget] .dg-chart text.dg-aux{font:12px -apple-system,sans-serif}
+[data-widget] button.btn{border-radius:8px}
+/* Worked examples occupy the same writing surface as the notes. */
+.worked{margin:16px 0 9px;padding:1px 0 1px 15px;border-left:2px solid color-mix(in srgb,var(--c) 36%,transparent);font-variant-numeric:tabular-nums}
+.worked .jot{margin-top:4px}
+.worked p{font-size:clamp(13px,2.75cqw,16px);line-height:1.7}
+#mixExample label,.mixResult>div{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:clamp(12px,2.6cqw,15px);line-height:1.6}
+#outsideCount{display:block;width:100%;accent-color:var(--c);height:28px;cursor:pointer;margin:3px 0}
+#mixCount{font-weight:600;color:var(--c)}
+.mixBar{height:11px;background:#476cbf;display:flex;justify-content:flex-end;clip-path:polygon(.4% 7%,100% 0,99.6% 94%,0 100%)}
+#outerStrip{width:40%;background:repeating-linear-gradient(120deg,#d45c38 0 5px,#faaf88 5px 7px)}
+.mixResult #mixCalc{font:italic clamp(16px,3.8cqw,22px)/1.4 Georgia,serif;justify-content:center;color:#284378;margin:10px 0}
+.mixResult b{font-weight:650;color:var(--blue)}
+.scores{width:100%;border-collapse:collapse;margin:11px 0 14px;color:#303f56;text-align:center;font-size:clamp(12px,2.65cqw,15px)}
+.scores caption{font-size:12px;line-height:1.45;color:#606b79;text-align:left;margin-bottom:4px}
+.scores :is(td,th){padding:7px 1px;border-bottom:1px solid #8a9fcc52}
+.scores th{font-weight:550}
+.scores th:first-child{text-align:left}
+.scores tr>:last-child{font-weight:600}
+.scores tbody tr:last-child{color:var(--blue);background:#dbe7fe5a}
+.scores tbody tr:nth-child(2) td:last-child{background:linear-gradient(transparent 40%,#ffea788f 40% 80%,transparent 80%)}
+.folio .curveText{font:400 clamp(20px,4.25cqw,27px)/1.17 Pen,cursive;color:#2349a5;margin:11px 0 5px;letter-spacing:0}
+.folio details>p{font-size:clamp(13px,2.72cqw,16px);padding-left:12px;border-left:2px solid #b9ccef}
+@container notes (max-width:350px){.worked{padding-left:9px}.mixResult>div{gap:2px 6px}.scores{font-size:11px}}

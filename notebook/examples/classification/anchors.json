@@ -1,0 +1,171 @@
+{
+  "title": "12밀리초 안에 장면을 분류하려면?",
+  "label": "장면 분류기 비교",
+  "credit": "필기 예제 · 가상 연구와 설명용 수치",
+  "url": "",
+  "pages": [
+    {
+      "name": "평가 방법",
+      "folio": "1",
+      "section": "가상 연구 · 평가 방법",
+      "heading": "어떤 모델을 고를까?",
+      "scribble": "같은 사진을 보고, 같은 기기에서 시간을 잰다.",
+      "terms": [
+        {
+          "term": "Accuracy",
+          "meaning": "전체 사진에서 장소를 맞힌 사진이 차지하는 비율이다."
+        },
+        {
+          "term": "Inference time",
+          "meaning": "모델이 사진을 입력받은 뒤 장소를 예측하기까지 걸린 시간이다."
+        },
+        {
+          "term": "Median",
+          "meaning": "측정값을 작은 순서대로 늘어놓았을 때 가운데에 오는 값이다."
+        }
+      ],
+      "notes": [
+        {
+          "title": "모든 모델에 같은 문제를 낸다",
+          "anchor": {
+            "quote": "All three classify the same 200 images.",
+            "label": "같은|200장",
+            "side": "L"
+          }
+        },
+        {
+          "title": "정답 수를 백분율로 바꾼다",
+          "anchor": {
+            "quote": "Each model predicts one label per image.",
+            "label": "한 장에|답 하나",
+            "side": "L"
+          }
+        },
+        {
+          "title": "시간 조건을 먼저 적용한다",
+          "anchor": {
+            "quote": "A model qualifies if its median time is at most 12 ms.",
+            "label": "12ms|이하",
+            "side": "L"
+          }
+        }
+      ]
+    },
+    {
+      "name": "결과와 선택",
+      "folio": "2",
+      "section": "가상 연구 · 표 1",
+      "heading": "가장 잘 맞힌 모델이 왜 탈락할까?",
+      "scribble": "정확도는 높게, 추론 시간은 짧게!",
+      "terms": [
+        {
+          "term": "ms",
+          "meaning": "밀리초를 뜻한다. 1,000ms가 1초다."
+        },
+        {
+          "term": "%p",
+          "meaning": "퍼센트포인트를 뜻한다. 정확도가 90%에서 94%로 오르면 차이는 4%p다."
+        }
+      ],
+      "notes": [
+        {
+          "title": "지표를 바꾸면 1위도 달라진다",
+          "anchor": {
+            "quote": "Each model classifies the same 200 images on one device.",
+            "label": "두 지표|비교",
+            "side": "L"
+          }
+        },
+        {
+          "title": "12ms 조건에서는 모델 B를 고른다",
+          "anchor": {
+            "quote": "Model B gets eight more images right than Model A",
+            "label": "정답|8개 차이",
+            "side": "L"
+          }
+        },
+        {
+          "title": "느린 사진이 몇 장인지 따로 센다",
+          "anchor": {
+            "quote": "A median of 11 ms does not guarantee",
+            "label": "가장 느린|사진은?",
+            "side": "L"
+          }
+        }
+      ]
+    }
+  ],
+  "figures": {
+    "steps": {
+      "type": "steps",
+      "title": "사진 한 장은 어떻게 채점할까?",
+      "items": [
+        {
+          "label": "사진 입력",
+          "detail": "세 모델에 똑같은 주방 사진 한 장을 보여 준다. 모델에는 정답을 알려 주지 않는다."
+        },
+        {
+          "label": "장소 예측",
+          "detail": "각 모델이 주방, 복도, 사무실, 정원 중 한 곳을 고른다. 사진 한 장당 답은 하나다."
+        },
+        {
+          "label": "정답 대조",
+          "detail": "주방이라고 답한 모델에만 정답 한 개를 더한다. 남은 사진에도 같은 과정을 반복한다."
+        }
+      ]
+    },
+    "accuracy": {
+      "type": "equation",
+      "title": "정확도를 계산하는 세 기호",
+      "expression": "A = 100 × C / N",
+      "terms": [
+        {
+          "symbol": "A",
+          "meaning": "정확도를 백분율로 나타낸 값이다. 모델 B는 100 × 188 / 200 = 94이므로 정확도가 94%다."
+        },
+        {
+          "symbol": "C",
+          "meaning": "정답과 일치한 사진 수다. 모델 B는 188장을 맞히고 나머지 12장을 틀렸다."
+        },
+        {
+          "symbol": "N",
+          "meaning": "모델 하나에 보여 준 전체 사진 수다. 장소가 네 곳이고 각 50장이므로 4 × 50 = 200이다."
+        }
+      ],
+      "source": "가상 연구 1쪽의 정확도 식과 2쪽 표 1의 모델 B"
+    },
+    "comparison": {
+      "type": "comparison",
+      "title": "장소를 얼마나 잘 맞히고 얼마나 빨리 답할까?",
+      "labels": [
+        "Model A",
+        "Model B",
+        "Model C"
+      ],
+      "metrics": [
+        {
+          "label": "정확도",
+          "unit": "%",
+          "values": [
+            90,
+            94,
+            96
+          ],
+          "lowerBetter": false
+        },
+        {
+          "label": "추론 시간 중앙값",
+          "unit": "ms",
+          "values": [
+            7,
+            11,
+            18
+          ],
+          "lowerBetter": true
+        }
+      ],
+      "source": "가상 연구 표 1 · 모델마다 같은 사진 200장으로 평가했다."
+    }
+  },
+  "edition": "760734470d39149ecee03a5c1d3fd63a52c5672378c8c7d559c2d6c80591d4e0"
+}

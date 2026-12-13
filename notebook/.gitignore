@@ -1,0 +1,4 @@
+dist/
+.venv/
+# Download the original paper from the publisher on demand.
+examples/dagger/paper.pdf

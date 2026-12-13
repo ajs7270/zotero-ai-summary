@@ -1,0 +1,11 @@
+{
+  "name": "@paper-notebook/zotero",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.js",
+  "dependencies": {
+    "@paper-notebook/host": "1.0.0",
+    "@paper-notebook/reader-ui": "1.0.0"
+  }
+}

@@ -1,11 +1,15 @@
 ---
 name: pinpoint-lesson
-description: Compose a long-form pin-point lesson from one paper and register it as a Zotero child note. Use when the user provides a PDF or paper title and wants a math-grounded, idea-genealogy, fundamental-why analysis rather than a quick summary. Contrast with the summary skill, which produces a shorter overview note.
+description: Write a math-grounded, long-form lesson about one paper for Zotero. For an explicit 논문 필기 노트 or linked PDF notebook request, supply the in-depth explanations and quizzes alongside summary.
 ---
 
 # Pin Point Lesson
 
 Compose a long-form pin-point lesson note from one paper and register it as a child note under the matching Zotero item. A pin-point lesson is centered on what a researcher should remember and reuse: mathematical preliminaries, idea provenance, method derivations, fundamental whys, and a list of reusable rules.
+
+## Linked PDF notebook
+
+For an explicit 논문 필기 노트 request or a refresh of its in-depth explanations, use [summary’s paired workflow](../summary/references/notebook.md) and the summary skill. Run the paired workflow once. Apply this skill’s explanatory and evidence standards to the in-depth passages and quizzes. The paired workflow supersedes individual registration below. Ordinary lesson requests remain unchanged.
 
 ## When to invoke
 

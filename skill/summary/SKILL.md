@@ -1,11 +1,15 @@
 ---
 name: summary
-description: Read an academic paper and write a concise structured summary into Zotero as a child note. Use when the user provides a PDF path or paper title and wants a quick reference summary in Zotero. Contrast with the pinpoint-lesson skill, which produces a longer math-grounded lesson note.
+description: Summarize one paper as a concise Zotero child note. For an explicit 논문 필기 노트 or linked PDF notebook request, coordinate this skill with pinpoint-lesson to produce a single Zotero reader companion.
 ---
 
 # Summary
 
 Compose a concise structured summary of one paper and register it as a child note under the matching Zotero item.
+
+## Linked PDF notebook
+
+When the requested deliverable is 논문 필기 노트, a linked Zotero reading panel, or a refresh of that panel, use [the paired notebook workflow](references/notebook.md). Read the companion pinpoint-lesson instructions as part of that same request. Use this skill for the concise track and pinpoint-lesson for the in-depth track. For that mode, the paired workflow supersedes the individual invocation and registration steps below. Never create two child notes as a side effect. An ordinary summary request keeps the workflow below.
 
 ## When to invoke
 
